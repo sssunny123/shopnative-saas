@@ -35,14 +35,32 @@ export function createDefaultTenant(shop) {
       brand: {
         appName: titleName,
         tagline: 'Native Mobile Shopping',
-        primaryColor: '#111827',
-        accentColor: '#2563EB',
+        primaryColor: '#0F172A',
+        accentColor: '#6366F1',
         defaultCurrency: 'USD',
         currencySymbol: '$',
         supportEmail: `support@${storeSlug || 'store'}.com`,
         supportWhatsApp: '+1-800-555-0199',
         shippingNote: 'Free express shipping on orders over $75.',
         returnPolicyNote: '30-day hassle-free returns and exchanges.',
+      },
+      design: {
+        preset: 'obsidian',
+        cardStyle: 'elevated',
+        radiusStyle: 'rounded',
+        heroStyle: 'editorial',
+        tabBarStyle: 'floating-pill',
+        categoryStyle: 'story-rings',
+        homeSections: [
+          { id: 'hero', label: 'Hero Banners', enabled: true },
+          { id: 'shortcuts', label: 'Quick Actions', enabled: true },
+          { id: 'categories', label: 'Category Stories', enabled: true },
+          { id: 'flashSale', label: 'Flash Countdown', enabled: true },
+          { id: 'bestSellers', label: 'Best Sellers', enabled: true },
+          { id: 'spinWheel', label: 'Spin & Win Promo', enabled: true },
+          { id: 'recentlyViewed', label: 'Recently Viewed', enabled: true },
+          { id: 'newArrivals', label: 'New Arrivals', enabled: true },
+        ],
       },
       announcementBar: {
         enabled: true,
@@ -177,21 +195,43 @@ export class TenantStore {
 
   updateTenantConfig(shop, patch) {
     const tenant = this.getTenant(shop);
+    const currentRemote = tenant.remoteConfig;
     const merged = {
-      ...tenant.remoteConfig,
+      ...currentRemote,
       ...patch,
-      brand: { ...tenant.remoteConfig.brand, ...(patch.brand || {}) },
+      brand: { ...currentRemote.brand, ...(patch.brand || {}) },
+      design: {
+        ...(currentRemote.design || {
+          preset: 'obsidian',
+          cardStyle: 'elevated',
+          radiusStyle: 'rounded',
+          heroStyle: 'editorial',
+          tabBarStyle: 'floating-pill',
+          categoryStyle: 'story-rings',
+          homeSections: [
+            { id: 'hero', label: 'Hero Banners', enabled: true },
+            { id: 'shortcuts', label: 'Quick Actions', enabled: true },
+            { id: 'categories', label: 'Category Stories', enabled: true },
+            { id: 'flashSale', label: 'Flash Countdown', enabled: true },
+            { id: 'bestSellers', label: 'Best Sellers', enabled: true },
+            { id: 'spinWheel', label: 'Spin & Win Promo', enabled: true },
+            { id: 'recentlyViewed', label: 'Recently Viewed', enabled: true },
+            { id: 'newArrivals', label: 'New Arrivals', enabled: true },
+          ],
+        }),
+        ...(patch.design || {}),
+      },
       announcementBar: {
-        ...tenant.remoteConfig.announcementBar,
+        ...currentRemote.announcementBar,
         ...(patch.announcementBar || {}),
       },
       flashSale: {
-        ...tenant.remoteConfig.flashSale,
+        ...currentRemote.flashSale,
         ...(patch.flashSale || {}),
       },
-      features: { ...tenant.remoteConfig.features, ...(patch.features || {}) },
+      features: { ...currentRemote.features, ...(patch.features || {}) },
       integrations: {
-        ...tenant.remoteConfig.integrations,
+        ...currentRemote.integrations,
         ...(patch.integrations || {}),
       },
     };
