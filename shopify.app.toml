@@ -3,7 +3,7 @@
 
 name = "ShopNative: Free Mobile App"
 client_id = "2a9d8150bad22de5941e8291704cccb8"
-application_url = "https://YOUR_SAAS_DOMAIN.onrender.com"
+application_url = "https://shopnative-saas.onrender.com"
 embedded = true
 
 [build]
@@ -15,7 +15,7 @@ scopes = "read_products,read_orders,read_customers,unauthenticated_read_product_
 
 [auth]
 redirect_urls = [
-  "https://YOUR_SAAS_DOMAIN.onrender.com/auth/callback"
+  "https://shopnative-saas.onrender.com/auth/callback"
 ]
 
 [webhooks]
