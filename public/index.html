@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShopNative — Shopify Mobile App Builder</title>
+  <style>
+    :root {
+      --bg: #f6f6f7;
+      --surface: #ffffff;
+      --border: #e1e3e5;
+      --text: #202223;
+      --muted: #6d7175;
+      --primary: #008060;
+      --primary-hover: #006e52;
+      --soft: #e3f1ed;
+      --warn-bg: #fff5ea;
+      --warn: #b98900;
+      --danger: #d72c0d;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-icon {
+      width: 34px; height: 34px; border-radius: 9px;
+      background: var(--primary); color: #fff;
+      display: grid; place-items: center; font-weight: 800;
+    }
+    .brand h1 { margin: 0; font-size: 16px; }
+    .brand small { color: var(--muted); font-size: 12px; }
+    .shop-pill {
+      display: flex; align-items: center; gap: 8px;
+      background: var(--soft); color: var(--primary);
+      padding: 6px 12px; border-radius: 999px;
+      font-size: 12px; font-weight: 700;
+    }
+    nav {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+    }
+    .tab-btn {
+      border: 0; background: transparent; cursor: pointer;
+      padding: 13px 14px; font-size: 13px; font-weight: 600;
+      color: var(--muted); border-bottom: 2px solid transparent;
+      white-space: nowrap;
+    }
+    .tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); }
+    .workspace {
+      max-width: 1240px;
+      margin: 22px auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 1fr 330px;
+      gap: 22px;
+      align-items: start;
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .card h2 { margin: 0 0 10px; font-size: 16px; }
+    .card p { margin: 0 0 12px; font-size: 13px; color: var(--muted); line-height: 1.5; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .stat .lbl { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .stat .val { font-size: 22px; font-weight: 800; margin-top: 4px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
+    .field label { font-size: 12px; font-weight: 700; color: var(--text); }
+    .field input, .field textarea, .field select {
+      padding: 9px 11px; border: 1px solid var(--border); border-radius: 8px;
+      font-size: 13px; font-family: inherit;
+    }
+    .btn {
+      background: var(--primary); color: #fff; border: 0;
+      padding: 10px 16px; border-radius: 8px; font-size: 13px;
+      font-weight: 700; cursor: pointer;
+    }
+    .btn:hover { background: var(--primary-hover); }
+    .btn-outline {
+      background: var(--surface); color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-sm { padding: 6px 10px; font-size: 12px; }
+    .toggle-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px;
+    }
+    .toggle-item {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 9px 11px; border: 1px solid var(--border); border-radius: 8px;
+      font-size: 12px; font-weight: 600;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th, td { text-align: left; padding: 9px 6px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-size: 11px; text-transform: uppercase; }
+    .plans-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+    .plan-card {
+      border: 1px solid var(--border); border-radius: 12px; padding: 16px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+    }
+    .plan-card.active { border-color: var(--primary); background: #f8fffc; }
+    .plan-price { font-size: 24px; font-weight: 800; }
+    .plan-card ul { padding-left: 16px; margin: 0; font-size: 12px; color: var(--muted); line-height: 1.7; }
+    pre {
+      background: #111827; color: #e5e7eb; padding: 14px; border-radius: 10px;
+      font-size: 11px; overflow-x: auto; max-height: 280px;
+    }
+
+    /* Live Mobile Phone Preview */
+    .phone-wrap {
+      position: sticky;
+      top: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
+    }
+    .phone-frame {
+      width: 280px;
+      height: 550px;
+      margin: 10px auto 0;
+      border: 9px solid #111827;
+      border-radius: 34px;
+      overflow: hidden;
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.12);
+    }
+    .pv-announce {
+      padding: 6px 10px; font-size: 10px; font-weight: 700;
+      text-align: center; color: #fff; background: #111827;
+    }
+    .pv-header {
+      background: #fff; padding: 10px 12px; border-bottom: 1px solid #e2e8f0;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .pv-body { flex: 1; padding: 10px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+    .pv-hero {
+      border-radius: 12px; padding: 14px; color: #fff;
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+    }
+    .pv-flash {
+      border-radius: 10px; padding: 9px 10px; background: #fff;
+      border: 1.5px solid #2563eb; display: flex; justify-content: space-between; align-items: center;
+    }
+    .pv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .pv-prod { background: #fff; border-radius: 10px; padding: 7px; border: 1px solid #e2e8f0; }
+    .pv-img { height: 74px; border-radius: 7px; background: #e2e8f0; margin-bottom: 6px; }
+    .pv-tabs {
+      background: #fff; border-top: 1px solid #e2e8f0; padding: 8px 6px;
+      display: flex; justify-content: space-around; font-size: 9px; font-weight: 700; color: #64748b;
+    }
+    .toast {
+      position: fixed; bottom: 20px; right: 20px; background: #111827; color: #fff;
+      padding: 10px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; display: none;
+    }
+    @media (max-width: 960px) {
+      .workspace { grid-template-columns: 1fr; }
+      .phone-wrap { position: static; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="brand-icon">S</div>
+      <div>
+        <h1>ShopNative Mobile App Builder</h1>
+        <small>Shopify App Store SaaS Dashboard</small>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;">
+      <a href="/docs" target="_blank" style="text-decoration:none;font-size:12px;font-weight:700;color:var(--primary);padding:6px 10px;border:1px solid var(--border);border-radius:8px;background:var(--surface);">Docs</a>
+      <div class="shop-pill">
+        <span id="shopBadge">demo.myshopify.com</span>
+        <span id="installBadge">• Ready</span>
+      </div>
+    </div>
+  </header>
+
+  <nav>
+    <button class="tab-btn active" onclick="openTab('overview', this)">Overview & Install</button>
+    <button class="tab-btn" onclick="openTab('design', this)">Design & Branding (OTA)</button>
+    <button class="tab-btn" onclick="openTab('orders', this)">Orders & Returns</button>
+    <button class="tab-btn" onclick="openTab('push', this)">Push & Reviews</button>
+    <button class="tab-btn" onclick="openTab('billing', this)">Plans & Billing</button>
+    <button class="tab-btn" onclick="openTab('build', this)">Build & Publish</button>
+  </nav>
+
+  <div class="workspace">
+    <div>
+      <!-- TAB 1: OVERVIEW -->
+      <section id="tab-overview" class="tab-panel active">
+        <div class="stats">
+          <div class="stat"><div class="lbl">Plan</div><div class="val" id="stPlan" style="font-size:17px">-</div></div>
+          <div class="stat"><div class="lbl">Storefront Token</div><div class="val" id="stToken" style="font-size:16px">-</div></div>
+          <div class="stat"><div class="lbl">Order Requests</div><div class="val" id="stOrders">0</div></div>
+          <div class="stat"><div class="lbl">Broadcasts</div><div class="val" id="stNotifs">0</div></div>
+        </div>
+
+        <div class="card">
+          <h2>Connect Any Shopify Store (1-Click OAuth Install)</h2>
+          <p>Enter a Shopify <code>.myshopify.com</code> domain to launch the official Shopify OAuth install flow (auto-provisions Storefront API token & webhooks when hosted on HTTPS with your Partner API keys).</p>
+          <div class="grid-2">
+            <div class="field">
+              <label>Merchant Shopify Domain</label>
+              <input id="installShopInput" placeholder="your-store.myshopify.com" />
+            </div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn" onclick="launchOAuthInstall()">Install via Shopify OAuth</button>
+            <button class="btn btn-outline" onclick="switchMerchantPreview()">Preview Merchant Workspace</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: DESIGN & BRANDING -->
+      <section id="tab-design" class="tab-panel">
+        <div class="card">
+          <h2>App Branding & Colors (Live OTA Sync)</h2>
+          <div class="grid-2">
+            <div class="field"><label>Mobile App Name</label><input id="cfgName" oninput="updateLivePreview()" /></div>
+            <div class="field"><label>Free Shipping Threshold ($)</label><input id="cfgShip" type="number" /></div>
+            <div class="field"><label>Primary Color</label><input id="cfgPrimary" type="color" oninput="updateLivePreview()" style="height:40px;padding:3px;" /></div>
+            <div class="field"><label>Accent Color</label><input id="cfgAccent" type="color" oninput="updateLivePreview()" style="height:40px;padding:3px;" /></div>
+          </div>
+          <div class="field"><label>Announcement Bar Text</label><input id="cfgAnnounce" oninput="updateLivePreview()" /></div>
+          <div class="grid-2">
+            <div class="field"><label>Flash Sale Title</label><input id="cfgFlashTitle" oninput="updateLivePreview()" /></div>
+            <div class="field"><label>Flash Sale Ends At (ISO)</label><input id="cfgFlashEnd" /></div>
+          </div>
+          <h2 style="margin-top:8px;">Feature Toggles</h2>
+          <div class="toggle-grid" id="flagsGrid"></div>
+          <div style="margin-top:14px;">
+            <button class="btn" onclick="saveDesign()">Publish OTA Changes</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: ORDERS -->
+      <section id="tab-orders" class="tab-panel">
+        <div class="card">
+          <h2>Customer Cancel / Return / Exchange Queue</h2>
+          <table>
+            <thead><tr><th>Order</th><th>Type</th><th>Reason</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody id="ordersBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB 4: PUSH & REVIEWS -->
+      <section id="tab-push" class="tab-panel">
+        <div class="card">
+          <h2>Send Push / In-App Inbox Broadcast</h2>
+          <div class="grid-2">
+            <div class="field"><label>Notification Title</label><input id="pushTitle" placeholder="Weekend Flash Sale!" /></div>
+            <div class="field"><label>Promo Code (Optional)</label><input id="pushCode" placeholder="SAVE20" /></div>
+          </div>
+          <div class="field"><label>Message</label><textarea id="pushBody" rows="2"></textarea></div>
+          <button class="btn" onclick="sendPush()">Broadcast to App Users</button>
+        </div>
+        <div class="card">
+          <h2>Submitted Reviews & Back-in-Stock Signups</h2>
+          <table>
+            <thead><tr><th>Type</th><th>Item</th><th>User / Email</th><th>Details</th></tr></thead>
+            <tbody id="ugcBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB 5: BILLING -->
+      <section id="tab-billing" class="tab-panel">
+        <div class="card">
+          <h2>100% Free App + Optional $50 Store Publishing Setup</h2>
+          <p>Use the full mobile app builder completely <strong>free forever ($0/month)</strong>. Only pay a one-time <strong>$50 setup fee</strong> if you want our team to build &amp; submit your Android (Play Store) and iOS (App Store) apps for you.</p>
+          <div class="plans-grid" id="plansGrid"></div>
+        </div>
+
+        <div class="card">
+          <h2>Request $50 Done-For-You App Store &amp; Play Store Publishing</h2>
+          <p>Fill in your store launch details below. We'll process the one-time $50 Shopify charge and begin publishing your apps.</p>
+          <div class="grid-2">
+            <div class="field"><label>Contact Email *</label><input id="pubEmail" placeholder="founder@yourstore.com" /></div>
+            <div class="field"><label>App Icon / Logo URL</label><input id="pubLogo" placeholder="https://cdn.shopify.com/..." /></div>
+            <div class="field"><label>Target Platforms</label><select id="pubPlatforms"><option value="Android + iOS">Android (Play Store) + iOS (App Store)</option><option value="Android Only">Android (Google Play Store) Only</option><option value="iOS Only">iOS (Apple App Store) Only</option></select></div>
+            <div class="field"><label>Notes (Optional)</label><input id="pubNotes" placeholder="Any special instructions..." /></div>
+          </div>
+          <button class="btn" onclick="submitPublishingSetup()">Order $50 One-Time Publishing Setup</button>
+        </div>
+      </section>
+
+      <!-- TAB 6: BUILD & PUBLISH -->
+      <section id="tab-build" class="tab-panel">
+        <div class="card">
+          <h2>Export Merchant App Config (Android & iOS)</h2>
+          <p>Use this auto-generated configuration to build this merchant's signed Play Store <code>.aab</code> / <code>.apk</code> and App Store <code>.ipa</code> via Expo EAS Build.</p>
+          <button class="btn" onclick="copyExportConfig()" style="margin-bottom:10px;">Copy storeConfig.ts</button>
+          <pre id="exportPre">Loading...</pre>
+        </div>
+      </section>
+    </div>
+
+    <!-- LIVE PHONE PREVIEW -->
+    <aside class="phone-wrap">
+      <strong style="font-size:13px;">Live Mobile App Preview</strong>
+      <div class="phone-frame">
+        <div class="pv-announce" id="pvAnnounce">Welcome to our Mobile App</div>
+        <div class="pv-header">
+          <strong id="pvAppName" style="font-size:14px;">My Store</strong>
+          <span style="font-size:11px;color:#64748b;">♥  🔍</span>
+        </div>
+        <div class="pv-body">
+          <div class="pv-hero" id="pvHero">
+            <div style="font-size:9px;font-weight:700;opacity:0.8;">NEW ARRIVALS</div>
+            <div style="font-size:15px;font-weight:800;margin:4px 0;">Shop the Latest Drop</div>
+            <span style="display:inline-block;background:#fff;color:#111827;font-size:10px;font-weight:700;padding:4px 10px;border-radius:999px;">Shop Now</span>
+          </div>
+          <div class="pv-flash" id="pvFlashBox">
+            <div>
+              <div style="font-size:9px;font-weight:800;color:#2563eb;" id="pvFlashBadge">FLASH SALE</div>
+              <div style="font-size:11px;font-weight:700;" id="pvFlashTitle">App-Exclusive Flash Drop</div>
+            </div>
+            <div style="font-size:10px;font-weight:800;background:#111827;color:#fff;padding:4px 7px;border-radius:6px;">01:23:45</div>
+          </div>
+          <div class="pv-grid">
+            <div class="pv-prod"><div class="pv-img"></div><div style="font-size:11px;font-weight:700;">Essential Hoodie</div><div style="font-size:10px;color:#64748b;">$68.00</div></div>
+            <div class="pv-prod"><div class="pv-img"></div><div style="font-size:11px;font-weight:700;">Everyday Tee</div><div style="font-size:10px;color:#64748b;">$32.00</div></div>
+          </div>
+        </div>
+        <div class="pv-tabs" id="pvTabs">
+          <span style="color:#2563eb;">Home</span><span>Shop</span><span>Search</span><span>Cart</span><span>Account</span>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="toast" id="toast">Saved!</div>
+
+  <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    let currentShop = urlParams.get('shop') || 'demo.myshopify.com';
+    let state = { overview: null, config: null, orders: [], reviews: [], backInStock: [], notifs: [], plans: [], exportData: null };
+
+    function openTab(name, btn) {
+      document.querySelectorAll('.tab-panel').forEach((p) => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+      document.getElementById('tab-' + name).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.style.display = 'block';
+      setTimeout(() => { el.style.display = 'none'; }, 2400);
+    }
+
+    async function loadMerchant() {
+      const q = '?shop=' + encodeURIComponent(currentShop);
+      const [overview, config, ordersData, notifsData, plansData, exportData] = await Promise.all([
+        fetch('/api/merchant/overview' + q).then((r) => r.json()),
+        fetch('/api/merchant/config' + q).then((r) => r.json()),
+        fetch('/api/merchant/order-actions' + q).then((r) => r.json()),
+        fetch('/api/merchant/notifications' + q).then((r) => r.json()),
+        fetch('/api/merchant/billing/plans').then((r) => r.json()),
+        fetch('/api/merchant/export-config' + q).then((r) => r.json()),
+      ]);
+      state = {
+        overview,
+        config,
+        orders: ordersData.items || [],
+        reviews: ordersData.reviews || [],
+        backInStock: ordersData.backInStock || [],
+        notifs: notifsData.items || [],
+        plans: plansData.plans || [],
+        exportData,
+      };
+      render();
+    }
+
+    function render() {
+      const { overview, config } = state;
+      document.getElementById('shopBadge').textContent = overview.shop;
+      document.getElementById('installBadge').textContent = overview.installed ? '• OAuth Installed' : '• Preview Mode';
+      document.getElementById('installShopInput').value = overview.shop;
+
+      document.getElementById('stPlan').textContent = `${overview.plan.toUpperCase()} (${overview.subscriptionStatus})`;
+      document.getElementById('stToken').textContent = overview.hasStorefrontToken ? 'Connected' : 'Pending OAuth';
+      document.getElementById('stOrders').textContent = overview.stats.orderActions;
+      document.getElementById('stNotifs').textContent = overview.stats.notifications;
+
+      document.getElementById('cfgName').value = config.brand.appName || '';
+      document.getElementById('cfgShip').value = config.freeShippingThreshold ?? 75;
+      document.getElementById('cfgPrimary').value = config.brand.primaryColor || '#111827';
+      document.getElementById('cfgAccent').value = config.brand.accentColor || '#2563EB';
+      document.getElementById('cfgAnnounce').value = config.announcementBar?.text || '';
+      document.getElementById('cfgFlashTitle').value = config.flashSale?.title || '';
+      document.getElementById('cfgFlashEnd').value = config.flashSale?.endsAtIso || '';
+
+      document.getElementById('flagsGrid').innerHTML = Object.entries(config.features || {}).map(([k, v]) => `
+        <label class="toggle-item"><span>${k}</span><input type="checkbox" data-flag="${k}" ${v ? 'checked' : ''} /></label>
+      `).join('');
+
+      document.getElementById('ordersBody').innerHTML = state.orders.length
+        ? state.orders.map((o) => `
+          <tr>
+            <td><strong>${o.orderName || o.orderId}</strong></td>
+            <td>${String(o.actionType || o.type || '').toUpperCase()}</td>
+            <td>${o.reason || ''}</td>
+            <td>${o.status || 'pending'}</td>
+            <td>
+              <button class="btn btn-sm" onclick="patchOrder('${o.id}','approved')">Approve</button>
+              <button class="btn btn-sm btn-outline" onclick="patchOrder('${o.id}','rejected')">Reject</button>
+            </td>
+          </tr>
+        `).join('')
+        : '<tr><td colspan="5" style="color:var(--muted)">No order requests yet.</td></tr>';
+
+      const ugcRows = [
+        ...state.reviews.map((r) => `<tr><td>Review (${r.rating}★)</td><td>${r.productHandle}</td><td>${r.author}</td><td>${r.title}</td></tr>`),
+        ...state.backInStock.map((b) => `<tr><td>Restock Alert</td><td>${b.productTitle}</td><td>${b.email}</td><td>${b.variantTitle}</td></tr>`),
+      ];
+      document.getElementById('ugcBody').innerHTML = ugcRows.length
+        ? ugcRows.join('')
+        : '<tr><td colspan="4" style="color:var(--muted)">No reviews or restock alerts yet.</td></tr>';
+
+      document.getElementById('plansGrid').innerHTML = state.plans.map((p) => {
+        const isCurrent = overview.plan === p.id;
+        const priceLabel = p.price === 0 ? 'FREE' : `$${p.price}`;
+        const periodLabel = p.type === 'free' ? ' / forever' : ' one-time setup';
+        return `
+          <div class="plan-card ${isCurrent ? 'active' : ''}">
+            <div>
+              <div style="font-size:10px;font-weight:800;color:var(--primary);margin-bottom:4px;">${p.badge || ''}</div>
+              <strong>${p.name}</strong>
+              <div class="plan-price">${priceLabel}<span style="font-size:12px;font-weight:500;color:var(--muted)">${periodLabel}</span></div>
+              <ul>${p.features.map((f) => `<li>${f}</li>`).join('')}</ul>
+            </div>
+            <button class="btn ${isCurrent ? 'btn-outline' : ''}" onclick="${p.type === 'one_time' ? 'submitPublishingSetup()' : `subscribePlan('${p.id}')`}">${isCurrent ? 'Active' : p.type === 'one_time' ? 'Order $50 Setup' : 'Activate Free Plan'}</button>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('exportPre').textContent = state.exportData.storeConfigTs || '';
+      updateLivePreview();
+    }
+
+    function updateLivePreview() {
+      const name = document.getElementById('cfgName').value || 'My Store';
+      const primary = document.getElementById('cfgPrimary').value || '#111827';
+      const accent = document.getElementById('cfgAccent').value || '#2563EB';
+      const announce = document.getElementById('cfgAnnounce').value || 'Free Shipping Available';
+      const flashTitle = document.getElementById('cfgFlashTitle').value || 'Flash Drop';
+
+      document.getElementById('pvAppName').textContent = name;
+      document.getElementById('pvAnnounce').textContent = announce;
+      document.getElementById('pvAnnounce').style.background = primary;
+      document.getElementById('pvHero').style.background = primary;
+      document.getElementById('pvFlashBox').style.borderColor = accent;
+      document.getElementById('pvFlashBadge').style.color = accent;
+      document.getElementById('pvFlashTitle').textContent = flashTitle;
+      document.getElementById('pvTabs').firstElementChild.style.color = accent;
+    }
+
+    function launchOAuthInstall() {
+      const shop = document.getElementById('installShopInput').value.trim();
+      if (!shop) return alert('Enter a .myshopify.com domain');
+      window.location.href = '/auth?shop=' + encodeURIComponent(shop);
+    }
+
+    function switchMerchantPreview() {
+      const shop = document.getElementById('installShopInput').value.trim();
+      if (!shop) return;
+      currentShop = shop;
+      loadMerchant();
+      showToast('Switched workspace to ' + shop);
+    }
+
+    async function saveDesign() {
+      const features = {};
+      document.querySelectorAll('[data-flag]').forEach((el) => { features[el.dataset.flag] = el.checked; });
+      await fetch('/api/merchant/config?shop=' + encodeURIComponent(currentShop), {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          freeShippingThreshold: Number(document.getElementById('cfgShip').value) || 75,
+          brand: {
+            appName: document.getElementById('cfgName').value.trim(),
+            primaryColor: document.getElementById('cfgPrimary').value,
+            accentColor: document.getElementById('cfgAccent').value,
+          },
+          announcementBar: { enabled: true, text: document.getElementById('cfgAnnounce').value.trim() },
+          flashSale: {
+            enabled: true,
+            title: document.getElementById('cfgFlashTitle').value.trim(),
+            endsAtIso: document.getElementById('cfgFlashEnd').value.trim(),
+          },
+          features,
+        }),
+      });
+      await loadMerchant();
+      showToast('OTA Branding & Config Published!');
+    }
+
+    async function patchOrder(id, status) {
+      await fetch('/api/merchant/order-actions/' + encodeURIComponent(id) + '?shop=' + encodeURIComponent(currentShop), {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status }),
+      });
+      await loadMerchant();
+      showToast('Order updated to ' + status);
+    }
+
+    async function sendPush() {
+      const title = document.getElementById('pushTitle').value.trim();
+      const body = document.getElementById('pushBody').value.trim();
+      if (!title || !body) return alert('Enter title and body');
+      await fetch('/api/merchant/notifications?shop=' + encodeURIComponent(currentShop), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          title,
+          body,
+          promoCode: document.getElementById('pushCode').value.trim() || undefined,
+        }),
+      });
+      document.getElementById('pushTitle').value = '';
+      document.getElementById('pushBody').value = '';
+      document.getElementById('pushCode').value = '';
+      await loadMerchant();
+      showToast('Notification broadcast sent!');
+    }
+
+    async function subscribePlan(planId, extra = {}) {
+      const res = await fetch('/api/merchant/billing/subscribe?shop=' + encodeURIComponent(currentShop), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ planId, ...extra }),
+      }).then((r) => r.json());
+      if (res.confirmationUrl) {
+        window.top.location.href = res.confirmationUrl;
+        return;
+      }
+      await loadMerchant();
+      showToast(res.message || 'Plan updated!');
+    }
+
+    async function submitPublishingSetup() {
+      const contactEmail = document.getElementById('pubEmail').value.trim();
+      if (!contactEmail || !contactEmail.includes('@')) {
+        document.querySelectorAll('.tab-btn')[4].click();
+        return alert('Please enter your contact email in the $50 Publishing Setup form.');
+      }
+      await subscribePlan('publish_setup', {
+        contactEmail,
+        logoUrl: document.getElementById('pubLogo').value.trim(),
+        platforms: document.getElementById('pubPlatforms').value,
+        notes: document.getElementById('pubNotes').value.trim(),
+        appName: document.getElementById('cfgName').value.trim(),
+      });
+    }
+
+    async function copyExportConfig() {
+      const text = document.getElementById('exportPre').textContent;
+      await navigator.clipboard.writeText(text);
+      showToast('Copied storeConfig.ts to clipboard!');
+    }
+
+    loadMerchant();
+  </script>
+</body>
+</html>

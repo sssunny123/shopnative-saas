@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: shopnative-shopify-saas
+    runtime: node
+    plan: free
+    buildCommand: "echo Zero-dependency Node 22 server"
+    startCommand: "node src/server.mjs"
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: BILLING_TEST_MODE
+        value: "true"
+      - key: SHOPIFY_API_KEY
+        value: "2a9d8150bad22de5941e8291704cccb8"
+      - key: SHOPIFY_API_SECRET
+        sync: false
+      - key: APP_URL
+        sync: false
