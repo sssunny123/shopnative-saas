@@ -3,32 +3,37 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ShopNative Studio — Ultra-Modern Shopify Mobile App Builder</title>
+  <title>ShopNative Design Studio — Bright Gradient Mobile App Builder</title>
   <style>
     :root {
-      --bg: #070b14;
-      --surface: #0f1624;
-      --surface-2: #161f33;
-      --border: rgba(255, 255, 255, 0.09);
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --primary: #6366f1;
-      --primary-2: #4f46e5;
-      --emerald: #10b981;
-      --soft: rgba(99, 102, 241, 0.14);
-      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --bg: #f8f7ff;
+      --surface: rgba(255, 255, 255, 0.92);
+      --surface-2: #f3f1ff;
+      --border: rgba(124, 58, 237, 0.14);
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #ff3d71;
+      --accent: #7c3aed;
+      --grad-start: #ff3d71;
+      --grad-end: #ff8a00;
+      --emerald: #059669;
+      --emerald-soft: #d1fae5;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at top right, #171f38 0%, var(--bg) 52%);
+      background:
+        radial-gradient(circle at 10% 10%, rgba(255, 61, 113, 0.16), transparent 38%),
+        radial-gradient(circle at 90% 12%, rgba(124, 58, 237, 0.16), transparent 40%),
+        radial-gradient(circle at 50% 90%, rgba(14, 165, 233, 0.14), transparent 45%),
+        var(--bg);
       color: var(--text);
       min-height: 100vh;
     }
     header {
-      background: rgba(15, 22, 36, 0.85);
-      backdrop-filter: blur(14px);
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);
       padding: 14px 24px;
       display: flex;
@@ -42,22 +47,23 @@
     }
     .brand { display: flex; align-items: center; gap: 12px; }
     .brand-icon {
-      width: 36px; height: 36px; border-radius: 11px;
-      background: linear-gradient(135deg, var(--primary), var(--emerald));
-      color: #fff; display: grid; place-items: center; font-weight: 900; font-size: 16px;
-      box-shadow: 0 6px 18px rgba(99, 102, 241, 0.35);
+      width: 38px; height: 38px; border-radius: 12px;
+      background: linear-gradient(135deg, #ff3d71, #ff8a00, #7c3aed);
+      color: #fff; display: grid; place-items: center; font-weight: 900; font-size: 17px;
+      box-shadow: 0 8px 20px rgba(255, 61, 113, 0.35);
     }
-    .brand h1 { margin: 0; font-size: 16px; letter-spacing: -0.3px; }
-    .brand small { color: var(--muted); font-size: 12px; }
+    .brand h1 { margin: 0; font-size: 17px; letter-spacing: -0.3px; }
+    .brand small { color: var(--muted); font-size: 12px; font-weight: 600; }
     .shop-pill {
       display: flex; align-items: center; gap: 8px;
       background: var(--emerald-soft); color: var(--emerald);
-      border: 1px solid rgba(16, 185, 129, 0.3);
+      border: 1px solid rgba(5, 150, 105, 0.25);
       padding: 6px 12px; border-radius: 999px;
-      font-size: 12px; font-weight: 700;
+      font-size: 12px; font-weight: 800;
     }
     nav {
-      background: rgba(15, 22, 36, 0.65);
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
       padding: 0 24px;
       display: flex;
@@ -66,16 +72,16 @@
     }
     .tab-btn {
       border: 0; background: transparent; cursor: pointer;
-      padding: 13px 15px; font-size: 13px; font-weight: 600;
-      color: var(--muted); border-bottom: 2px solid transparent;
+      padding: 13px 15px; font-size: 13px; font-weight: 700;
+      color: var(--muted); border-bottom: 2.5px solid transparent;
       white-space: nowrap; transition: 0.15s;
     }
     .tab-btn:hover { color: var(--text); }
-    .tab-btn.active { color: #fff; border-bottom-color: var(--primary); }
+    .tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); }
     .workspace {
       max-width: 1280px;
       margin: 22px auto;
-      padding: 0 20px 40px;
+      padding: 0 20px 44px;
       display: grid;
       grid-template-columns: 1fr 340px;
       gap: 24px;
@@ -86,12 +92,12 @@
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 18px;
       padding: 20px;
       margin-bottom: 16px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 12px 32px rgba(124, 58, 237, 0.06);
     }
-    .card h2 { margin: 0 0 8px; font-size: 16px; font-weight: 700; }
+    .card h2 { margin: 0 0 8px; font-size: 16px; font-weight: 800; }
     .card p { margin: 0 0 14px; font-size: 13px; color: var(--muted); line-height: 1.55; }
     .stats {
       display: grid;
@@ -102,68 +108,71 @@
     .stat {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 15px;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.04);
     }
     .stat .lbl { font-size: 11px; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
     .stat .val { font-size: 22px; font-weight: 800; margin-top: 6px; }
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
     .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
-    .field label { font-size: 12px; font-weight: 700; color: var(--muted); }
+    .field label { font-size: 12px; font-weight: 700; color: var(--text); }
     .field input, .field textarea, .field select {
-      background: var(--surface-2);
+      background: #ffffff;
       color: var(--text);
       padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 11px;
       font-size: 13px;
       font-family: inherit;
     }
     .btn {
-      background: linear-gradient(135deg, var(--primary), var(--primary-2));
-      color: #fff; border: 0; padding: 10px 16px; border-radius: 10px;
-      font-size: 13px; font-weight: 700; cursor: pointer; transition: 0.15s;
+      background: linear-gradient(135deg, var(--grad-start), var(--grad-end));
+      color: #fff; border: 0; padding: 11px 18px; border-radius: 12px;
+      font-size: 13px; font-weight: 800; cursor: pointer; transition: 0.15s;
+      box-shadow: 0 8px 18px rgba(255, 61, 113, 0.25);
     }
-    .btn:hover { opacity: 0.92; transform: translateY(-1px); }
+    .btn:hover { opacity: 0.94; transform: translateY(-1px); }
     .btn-outline {
-      background: var(--surface-2); color: var(--text);
-      border: 1px solid var(--border);
+      background: #fff; color: var(--text);
+      border: 1.5px solid #e2e8f0; box-shadow: none;
     }
     .btn-sm { padding: 6px 10px; font-size: 11px; border-radius: 8px; }
 
-    /* Presets Grid */
+    /* Bright Gradient Presets */
     .presets-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(168px, 1fr));
       gap: 10px;
-      margin-bottom: 16px;
+      margin-bottom: 6px;
     }
     .preset-card {
-      background: var(--surface-2);
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
+      background: #fff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 14px;
       padding: 12px;
       cursor: pointer;
       text-align: left;
       transition: 0.15s;
       color: var(--text);
     }
-    .preset-card:hover { border-color: rgba(255,255,255,0.3); }
+    .preset-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.06); }
     .preset-card.active {
       border-color: var(--primary);
-      background: var(--soft);
+      background: linear-gradient(135deg, rgba(255,61,113,0.07), rgba(124,58,237,0.07));
     }
-    .swatch-row { display: flex; gap: 6px; margin-bottom: 8px; }
-    .swatch-dot { width: 18px; height: 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.2); }
+    .preset-bar {
+      height: 22px; border-radius: 8px; margin-bottom: 8px;
+    }
 
     /* Section Builder */
     .sections-list { display: flex; flex-direction: column; gap: 8px; }
     .sec-row {
       display: flex; align-items: center; justify-content: space-between;
-      background: var(--surface-2); border: 1px solid var(--border);
-      padding: 10px 12px; border-radius: 10px; gap: 8px;
+      background: #fff; border: 1.5px solid #e2e8f0;
+      padding: 10px 12px; border-radius: 11px; gap: 8px;
     }
-    .sec-left { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; }
+    .sec-left { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; }
     .sec-actions { display: flex; align-items: center; gap: 6px; }
 
     .toggle-grid {
@@ -171,120 +180,116 @@
     }
     .toggle-item {
       display: flex; align-items: center; justify-content: space-between;
-      padding: 10px 12px; background: var(--surface-2); border: 1px solid var(--border);
-      border-radius: 10px; font-size: 12px; font-weight: 600;
+      padding: 10px 12px; background: #fff; border: 1.5px solid #e2e8f0;
+      border-radius: 11px; font-size: 12px; font-weight: 700;
     }
     table { width: 100%; border-collapse: collapse; font-size: 12px; }
-    th, td { text-align: left; padding: 10px 6px; border-bottom: 1px solid var(--border); }
+    th, td { text-align: left; padding: 10px 6px; border-bottom: 1px solid #e2e8f0; }
     th { color: var(--muted); font-size: 11px; text-transform: uppercase; }
     .plans-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
     .plan-card {
-      background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px;
+      background: #fff; border: 1.5px solid #e2e8f0; border-radius: 16px;
       padding: 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
     }
-    .plan-card.active { border-color: var(--emerald); background: rgba(16, 185, 129, 0.06); }
+    .plan-card.active { border-color: var(--emerald); background: #f0fdf4; }
     .plan-price { font-size: 26px; font-weight: 800; }
     .plan-card ul { padding-left: 16px; margin: 0; font-size: 12px; color: var(--muted); line-height: 1.7; }
     pre {
-      background: #050810; color: #e2e8f0; padding: 14px; border-radius: 12px;
-      border: 1px solid var(--border); font-size: 11px; overflow-x: auto; max-height: 280px;
+      background: #0f172a; color: #f8fafc; padding: 14px; border-radius: 12px;
+      font-size: 11px; overflow-x: auto; max-height: 280px;
     }
 
-    /* Ultra-Modern Interactive iPhone 16 Pro Preview */
+    /* Bright Interactive iPhone 16 Pro Preview */
     .phone-wrap {
       position: sticky;
       top: 84px;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 20px;
+      border-radius: 22px;
       padding: 16px;
       text-align: center;
+      box-shadow: 0 14px 36px rgba(124, 58, 237, 0.08);
     }
     .pv-top-controls {
       display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;
     }
     .phone-frame {
-      width: 292px;
-      height: 590px;
+      width: 294px;
+      height: 594px;
       margin: 0 auto;
-      border: 10px solid #05070c;
+      border: 10px solid #0f172a;
       border-radius: 42px;
       overflow: hidden;
-      background: #f8fafc;
+      background: #f8f7ff;
       color: #0f172a;
       display: flex;
       flex-direction: column;
       text-align: left;
       position: relative;
-      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255,255,255,0.12);
+      box-shadow: 0 22px 48px rgba(15, 23, 42, 0.25);
     }
-    .phone-frame.dark {
-      background: #09090b;
-      color: #fafafa;
-    }
+    .phone-frame.dark { background: #09090b; color: #fafafa; }
     .dynamic-island {
       width: 82px; height: 20px; background: #000; border-radius: 12px;
       margin: 7px auto 4px; flex-shrink: 0;
     }
     .pv-announce {
-      padding: 5px 10px; font-size: 9px; font-weight: 700;
-      text-align: center; color: #fff; background: #0f172a;
+      padding: 5px 10px; font-size: 9px; font-weight: 800;
+      text-align: center; color: #fff;
     }
     .pv-header {
+      background: rgba(255,255,255,0.9);
       padding: 9px 14px; border-bottom: 1px solid rgba(148,163,184,0.2);
       display: flex; justify-content: space-between; align-items: center;
     }
+    .phone-frame.dark .pv-header { background: #141418; }
     .pv-body {
       flex: 1; padding: 10px 12px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px;
     }
-    .pv-hero {
-      padding: 16px 14px; color: #fff;
-      background: linear-gradient(135deg, #0f172a, #1e293b);
-      border-radius: 16px;
-    }
+    .pv-hero { padding: 16px 14px; color: #fff; border-radius: 16px; }
     .pv-shortcuts { display: flex; gap: 6px; overflow: hidden; }
     .pv-pill {
       padding: 5px 9px; font-size: 9px; font-weight: 700;
-      background: rgba(148,163,184,0.15); border-radius: 999px; white-space: nowrap;
+      background: #fff; border: 1px solid rgba(148,163,184,0.25);
+      border-radius: 999px; white-space: nowrap;
     }
+    .phone-frame.dark .pv-pill { background: #1c1c22; }
     .pv-stories { display: flex; gap: 10px; overflow: hidden; }
     .pv-story { display: flex; flex-direction: column; align-items: center; gap: 4px; }
     .pv-ring {
-      width: 44px; height: 44px; border-radius: 22px; padding: 2px;
-      border: 2px solid #6366f1;
+      width: 46px; height: 46px; border-radius: 23px; padding: 2.5px;
     }
-    .pv-ring-in { width: 100%; height: 100%; border-radius: 20px; background: linear-gradient(135deg, #cbd5e1, #94a3b8); }
+    .pv-ring-in { width: 100%; height: 100%; border-radius: 20px; background: linear-gradient(135deg, #fde68a, #fbcfe8); border: 2px solid #fff; }
     .pv-flash {
-      padding: 9px 10px; border: 1.5px solid #6366f1;
+      padding: 10px 11px; color: #fff;
       display: flex; justify-content: space-between; align-items: center;
       border-radius: 14px;
     }
     .pv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .pv-prod {
-      background: #fff; padding: 7px; border: 1px solid rgba(148,163,184,0.25);
+      background: #fff; padding: 7px; border: 1px solid rgba(148,163,184,0.22);
       border-radius: 14px;
     }
     .phone-frame.dark .pv-prod { background: #141418; }
-    .pv-img { height: 74px; border-radius: 10px; background: linear-gradient(135deg, #e2e8f0, #cbd5e1); margin-bottom: 6px; }
+    .pv-img { height: 74px; border-radius: 10px; background: linear-gradient(135deg, #fde2e4, #e0e7ff); margin-bottom: 6px; }
     .phone-frame.dark .pv-img { background: linear-gradient(135deg, #1f2430, #2a3040); }
     .pv-tabs {
       margin: 0 10px 10px;
       padding: 9px 8px;
       border-radius: 24px;
-      background: rgba(255,255,255,0.95);
+      background: rgba(255,255,255,0.96);
       border: 1px solid rgba(148,163,184,0.22);
-      display: flex; justify-content: space-around; font-size: 9px; font-weight: 700; color: #64748b;
-      box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+      display: flex; justify-content: space-around; font-size: 9px; font-weight: 800; color: #64748b;
+      box-shadow: 0 8px 20px rgba(124, 58, 237, 0.12);
     }
-    .phone-frame.dark .pv-tabs {
-      background: rgba(22, 24, 32, 0.95);
-    }
+    .phone-frame.dark .pv-tabs { background: rgba(22, 24, 32, 0.95); }
     .pv-tabs.classic {
       margin: 0; border-radius: 0; border-left: 0; border-right: 0; border-bottom: 0; box-shadow: none;
     }
     .toast {
-      position: fixed; bottom: 20px; right: 20px; background: var(--emerald); color: #052e16;
-      padding: 11px 18px; border-radius: 10px; font-size: 13px; font-weight: 800; display: none; z-index: 99;
+      position: fixed; bottom: 20px; right: 20px; background: linear-gradient(135deg, #059669, #10b981); color: #fff;
+      padding: 11px 18px; border-radius: 12px; font-size: 13px; font-weight: 800; display: none; z-index: 99;
+      box-shadow: 0 10px 24px rgba(5, 150, 105, 0.35);
     }
     @media (max-width: 980px) {
       .workspace { grid-template-columns: 1fr; }
@@ -298,11 +303,11 @@
       <div class="brand-icon">S</div>
       <div>
         <h1>ShopNative Design Studio</h1>
-        <small>Ultra-Modern Shopify Mobile App Builder</small>
+        <small>Bright Gradient Shopify Mobile App Builder</small>
       </div>
     </div>
     <div style="display:flex;align-items:center;gap:10px;">
-      <a href="/docs" target="_blank" style="text-decoration:none;font-size:12px;font-weight:700;color:var(--text);padding:7px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface-2);">Docs</a>
+      <a href="/docs" target="_blank" style="text-decoration:none;font-size:12px;font-weight:700;color:var(--text);padding:7px 12px;border:1.5px solid #e2e8f0;border-radius:10px;background:#fff;">Docs</a>
       <div class="shop-pill">
         <span id="shopBadge">demo.myshopify.com</span>
         <span id="installBadge">• Ready</span>
@@ -346,20 +351,22 @@
         </div>
       </section>
 
-      <!-- TAB 2: ULTRA-MODERN DESIGN STUDIO -->
+      <!-- TAB 2: BRIGHT GRADIENT DESIGN STUDIO -->
       <section id="tab-design" class="tab-panel active">
         <div class="card">
-          <h2>1-Click Luxury Design Presets</h2>
-          <p>Pick a curated modern aesthetic — colors, card elevation, corner geometry, story rings, and floating dock update instantly.</p>
+          <h2>1-Click Bright Gradient Presets</h2>
+          <p>Choose a vibrant multi-stop gradient theme — hero banners, story rings, flash countdowns, and dock colors update live.</p>
           <div class="presets-grid" id="presetsGrid"></div>
         </div>
 
         <div class="card">
-          <h2>Custom Brand Identity & Component Styling</h2>
+          <h2>Colors, Gradients & Component Styling</h2>
           <div class="grid-2">
             <div class="field"><label>Mobile App Name</label><input id="cfgName" oninput="updateLivePreview()" /></div>
             <div class="field"><label>Free Shipping Threshold ($)</label><input id="cfgShip" type="number" /></div>
-            <div class="field"><label>Primary Color</label><input id="cfgPrimary" type="color" oninput="updateLivePreview()" style="height:42px;padding:3px;" /></div>
+            <div class="field"><label>Gradient Start</label><input id="cfgGradStart" type="color" oninput="updateLivePreview()" style="height:42px;padding:3px;" /></div>
+            <div class="field"><label>Gradient End</label><input id="cfgGradEnd" type="color" oninput="updateLivePreview()" style="height:42px;padding:3px;" /></div>
+            <div class="field"><label>Primary Brand Color</label><input id="cfgPrimary" type="color" oninput="updateLivePreview()" style="height:42px;padding:3px;" /></div>
             <div class="field"><label>Accent Color</label><input id="cfgAccent" type="color" oninput="updateLivePreview()" style="height:42px;padding:3px;" /></div>
             <div class="field">
               <label>Product Card Style</label>
@@ -388,7 +395,7 @@
             <div class="field">
               <label>Category Display Style</label>
               <select id="cfgCatStyle" onchange="updateLivePreview()">
-                <option value="story-rings">Instagram Story Rings</option>
+                <option value="story-rings">Gradient Story Rings</option>
                 <option value="cards">Rounded Category Cards</option>
               </select>
             </div>
@@ -403,7 +410,7 @@
 
         <div class="card">
           <h2>Home Screen Layout Builder (Reorder & Toggle Sections)</h2>
-          <p>Drag-free instant ordering: move sections up/down or toggle them ON/OFF to customize your mobile Home feed OTA.</p>
+          <p>Move sections up/down or toggle them ON/OFF to customize your mobile Home feed over the air.</p>
           <div class="sections-list" id="sectionsBuilder"></div>
         </div>
 
@@ -411,7 +418,7 @@
           <h2>App Feature Flags</h2>
           <div class="toggle-grid" id="flagsGrid"></div>
           <div style="margin-top:16px;">
-            <button class="btn" onclick="saveDesign()">Publish Ultra-Modern OTA Update</button>
+            <button class="btn" onclick="saveDesign()">Publish Bright Gradient OTA Update</button>
           </div>
         </div>
       </section>
@@ -472,14 +479,14 @@
       <section id="tab-build" class="tab-panel">
         <div class="card">
           <h2>Export Merchant App Config (Android & iOS)</h2>
-          <p>Use this auto-generated configuration (including your custom design tokens & section layout) to build signed Play Store <code>.aab</code> and App Store <code>.ipa</code> files.</p>
+          <p>Use this auto-generated configuration (including your bright gradient tokens & section layout) to build signed Play Store <code>.aab</code> and App Store <code>.ipa</code> files.</p>
           <button class="btn" onclick="copyExportConfig()" style="margin-bottom:10px;">Copy storeConfig.ts</button>
           <pre id="exportPre">Loading...</pre>
         </div>
       </section>
     </div>
 
-    <!-- ULTRA-MODERN INTERACTIVE IPHONE 16 PRO PREVIEW -->
+    <!-- BRIGHT INTERACTIVE IPHONE 16 PRO PREVIEW -->
     <aside class="phone-wrap">
       <div class="pv-top-controls">
         <strong style="font-size:13px;">Live Device Preview</strong>
@@ -490,11 +497,11 @@
         <div class="pv-announce" id="pvAnnounce">Welcome to our Mobile App</div>
         <div class="pv-header">
           <strong id="pvAppName" style="font-size:14px;font-weight:800;">Loom & Craft</strong>
-          <span style="font-size:11px;opacity:0.65;">🔔  🔍  ♥</span>
+          <span style="font-size:11px;opacity:0.75;">🔔  🔍  ♥</span>
         </div>
         <div class="pv-body" id="pvBody"></div>
         <div class="pv-tabs" id="pvTabs">
-          <span style="color:#6366f1;">Home</span><span>Shop</span><span>Search</span><span>Cart</span><span>Account</span>
+          <span>Home</span><span>Shop</span><span>Search</span><span>Cart</span><span>Account</span>
         </div>
       </div>
     </aside>
@@ -504,12 +511,12 @@
 
   <script>
     const PRESETS = [
-      { id: 'obsidian', name: 'Obsidian Luxury', primary: '#0F172A', accent: '#6366F1', cardStyle: 'elevated', radiusStyle: 'rounded', tabBarStyle: 'floating-pill', categoryStyle: 'story-rings' },
-      { id: 'editorial', name: 'Minimal Editorial', primary: '#18181B', accent: '#18181B', cardStyle: 'bordered', radiusStyle: 'sharp', tabBarStyle: 'classic', categoryStyle: 'cards' },
-      { id: 'streetwear', name: 'Neon Streetwear', primary: '#09090B', accent: '#EC4899', cardStyle: 'glass', radiusStyle: 'pill', tabBarStyle: 'floating-pill', categoryStyle: 'story-rings' },
-      { id: 'organic', name: 'Warm Organic', primary: '#1C2E26', accent: '#059669', cardStyle: 'elevated', radiusStyle: 'rounded', tabBarStyle: 'floating-pill', categoryStyle: 'story-rings' },
-      { id: 'beauty', name: 'Rose Beauty', primary: '#4A1D3D', accent: '#E11D48', cardStyle: 'glass', radiusStyle: 'pill', tabBarStyle: 'floating-pill', categoryStyle: 'story-rings' },
-      { id: 'ocean', name: 'Ocean Tech', primary: '#0C2340', accent: '#0EA5E9', cardStyle: 'elevated', radiusStyle: 'rounded', tabBarStyle: 'floating-pill', categoryStyle: 'cards' },
+      { id: 'sunset', name: 'Sunset Pop', primary: '#FF3D71', accent: '#7C3AED', gStart: '#FF3D71', gEnd: '#FF8A00', cardStyle: 'elevated', radiusStyle: 'rounded', tabBarStyle: 'floating-pill', categoryStyle: 'story-rings' },
+      { id: 'electric', name: 'Electric Violet', primary: '#7C3AED', accent: '#06B6D4', gStart: '#7C3AED', gEnd: '#EC4899', cardStyle: 'glass', radiusStyle: 'pill', tabBarStyle: 'floating-pill', categoryStyle: 'story-rings' },
+      { id: 'tropical', name: 'Tropical Mint', primary: '#00B894', accent: '#0984E3', gStart: '#00D2FF', gEnd: '#00B894', cardStyle: 'elevated', radiusStyle: 'rounded', tabBarStyle: 'floating-pill', categoryStyle: 'story-rings' },
+      { id: 'berry', name: 'Berry Fizz', primary: '#EC4899', accent: '#8B5CF6', gStart: '#F43F5E', gEnd: '#A855F7', cardStyle: 'glass', radiusStyle: 'pill', tabBarStyle: 'floating-pill', categoryStyle: 'story-rings' },
+      { id: 'solar', name: 'Solar Citrus', primary: '#FF6B00', accent: '#FF2E63', gStart: '#FF9F1C', gEnd: '#FF3D71', cardStyle: 'elevated', radiusStyle: 'rounded', tabBarStyle: 'floating-pill', categoryStyle: 'cards' },
+      { id: 'sky', name: 'Sky Breeze', primary: '#0EA5E9', accent: '#6366F1', gStart: '#38BDF8', gEnd: '#6366F1', cardStyle: 'bordered', radiusStyle: 'rounded', tabBarStyle: 'floating-pill', categoryStyle: 'story-rings' },
     ];
 
     const DEFAULT_SECTIONS = [
@@ -525,7 +532,7 @@
 
     const urlParams = new URLSearchParams(window.location.search);
     let currentShop = urlParams.get('shop') || 'demo.myshopify.com';
-    let selectedPreset = 'obsidian';
+    let selectedPreset = 'sunset';
     let homeSections = structuredClone(DEFAULT_SECTIONS);
     let phoneDark = false;
     let state = { overview: null, config: null, orders: [], reviews: [], backInStock: [], notifs: [], plans: [], exportData: null };
@@ -576,11 +583,8 @@
     function renderPresets() {
       document.getElementById('presetsGrid').innerHTML = PRESETS.map((p) => `
         <button type="button" class="preset-card ${selectedPreset === p.id ? 'active' : ''}" onclick="applyPreset('${p.id}')">
-          <div class="swatch-row">
-            <span class="swatch-dot" style="background:${p.primary}"></span>
-            <span class="swatch-dot" style="background:${p.accent}"></span>
-          </div>
-          <div style="font-size:13px;font-weight:700;">${p.name}</div>
+          <div class="preset-bar" style="background:linear-gradient(135deg,${p.gStart},${p.gEnd},${p.accent})"></div>
+          <div style="font-size:13px;font-weight:800;">${p.name}</div>
           <div style="font-size:10px;color:var(--muted);margin-top:2px;">${p.cardStyle} • ${p.radiusStyle}</div>
         </button>
       `).join('');
@@ -592,6 +596,8 @@
       selectedPreset = p.id;
       document.getElementById('cfgPrimary').value = p.primary;
       document.getElementById('cfgAccent').value = p.accent;
+      document.getElementById('cfgGradStart').value = p.gStart;
+      document.getElementById('cfgGradEnd').value = p.gEnd;
       document.getElementById('cfgCardStyle').value = p.cardStyle;
       document.getElementById('cfgRadiusStyle').value = p.radiusStyle;
       document.getElementById('cfgTabStyle').value = p.tabBarStyle;
@@ -633,7 +639,7 @@
     function render() {
       const { overview, config } = state;
       const d = config.design || {};
-      selectedPreset = d.preset || 'obsidian';
+      selectedPreset = d.preset || 'sunset';
       homeSections = Array.isArray(d.homeSections) && d.homeSections.length
         ? structuredClone(d.homeSections)
         : structuredClone(DEFAULT_SECTIONS);
@@ -649,8 +655,10 @@
 
       document.getElementById('cfgName').value = config.brand.appName || '';
       document.getElementById('cfgShip').value = config.freeShippingThreshold ?? 75;
-      document.getElementById('cfgPrimary').value = config.brand.primaryColor || '#0F172A';
-      document.getElementById('cfgAccent').value = config.brand.accentColor || '#6366F1';
+      document.getElementById('cfgPrimary').value = config.brand.primaryColor || '#FF3D71';
+      document.getElementById('cfgAccent').value = config.brand.accentColor || '#7C3AED';
+      document.getElementById('cfgGradStart').value = d.gradientStart || '#FF3D71';
+      document.getElementById('cfgGradEnd').value = d.gradientEnd || '#FF8A00';
       document.getElementById('cfgCardStyle').value = d.cardStyle || 'elevated';
       document.getElementById('cfgRadiusStyle').value = d.radiusStyle || 'rounded';
       document.getElementById('cfgTabStyle').value = d.tabBarStyle || 'floating-pill';
@@ -712,8 +720,10 @@
 
     function updateLivePreview() {
       const name = document.getElementById('cfgName').value || 'Loom & Craft';
-      const primary = document.getElementById('cfgPrimary').value || '#0F172A';
-      const accent = document.getElementById('cfgAccent').value || '#6366F1';
+      const primary = document.getElementById('cfgPrimary').value || '#FF3D71';
+      const accent = document.getElementById('cfgAccent').value || '#7C3AED';
+      const gStart = document.getElementById('cfgGradStart').value || '#FF3D71';
+      const gEnd = document.getElementById('cfgGradEnd').value || '#FF8A00';
       const announce = document.getElementById('cfgAnnounce').value || 'Free Shipping Available';
       const flashTitle = document.getElementById('cfgFlashTitle').value || 'Flash Drop';
       const cardStyle = document.getElementById('cfgCardStyle').value;
@@ -721,42 +731,45 @@
       const tabStyle = document.getElementById('cfgTabStyle').value;
       const catStyle = document.getElementById('cfgCatStyle').value;
 
+      document.documentElement.style.setProperty('--grad-start', gStart);
+      document.documentElement.style.setProperty('--grad-end', gEnd);
+
       const rad = radiusStyle === 'sharp' ? '6px' : radiusStyle === 'pill' ? '22px' : '15px';
       const prodStyle = cardStyle === 'flat'
-        ? `border:none;background:rgba(148,163,184,0.12);border-radius:${rad};`
+        ? `border:none;background:rgba(148,163,184,0.14);border-radius:${rad};`
         : cardStyle === 'bordered'
-          ? `border:1.5px solid rgba(148,163,184,0.45);border-radius:${rad};`
-          : `border-radius:${rad};box-shadow:0 4px 12px rgba(0,0,0,0.08);`;
+          ? `border:1.5px solid rgba(124,58,237,0.28);border-radius:${rad};`
+          : `border-radius:${rad};box-shadow:0 6px 16px rgba(124,58,237,0.09);`;
 
       document.getElementById('pvAppName').textContent = name;
       document.getElementById('pvAnnounce').textContent = announce;
-      document.getElementById('pvAnnounce').style.background = primary;
+      document.getElementById('pvAnnounce').style.background = `linear-gradient(90deg, ${gStart}, ${gEnd})`;
 
       const tabsEl = document.getElementById('pvTabs');
       tabsEl.className = 'pv-tabs' + (tabStyle === 'classic' ? ' classic' : '');
-      tabsEl.firstElementChild.style.color = accent;
+      tabsEl.firstElementChild.style.color = primary;
 
       const bodyHtml = homeSections.filter((s) => s.enabled).map((s) => {
         if (s.id === 'hero') {
-          return `<div class="pv-hero" style="background:linear-gradient(135deg,${primary},${accent});border-radius:${rad};"><div style="font-size:9px;font-weight:700;opacity:0.85;">NEW SEASON</div><div style="font-size:15px;font-weight:800;margin:4px 0;">Shop the Latest Drop</div><span style="display:inline-block;background:#fff;color:#0f172a;font-size:9px;font-weight:800;padding:4px 10px;border-radius:999px;">Explore Now</span></div>`;
+          return `<div class="pv-hero" style="background:linear-gradient(135deg,${gStart},${gEnd},${accent});border-radius:${rad};box-shadow:0 8px 20px rgba(255,61,113,0.28);"><div style="font-size:9px;font-weight:800;opacity:0.9;">NEW SEASON</div><div style="font-size:15px;font-weight:800;margin:4px 0;">Shop the Latest Drop</div><span style="display:inline-block;background:#fff;color:${primary};font-size:9px;font-weight:800;padding:4px 11px;border-radius:999px;">Explore Now →</span></div>`;
         }
         if (s.id === 'shortcuts') {
           return `<div class="pv-shortcuts"><span class="pv-pill">🔥 Drops</span><span class="pv-pill">🎁 Rewards</span><span class="pv-pill">📍 Stores</span><span class="pv-pill">💬 Help</span></div>`;
         }
         if (s.id === 'categories') {
           if (catStyle === 'story-rings') {
-            return `<div class="pv-stories">${['Hoodies','Tees','Outer','Caps'].map((c) => `<div class="pv-story"><div class="pv-ring" style="border-color:${accent}"><div class="pv-ring-in"></div></div><span style="font-size:9px;font-weight:700;">${c}</span></div>`).join('')}</div>`;
+            return `<div class="pv-stories">${['Hoodies','Tees','Outer','Caps'].map((c) => `<div class="pv-story"><div class="pv-ring" style="background:linear-gradient(135deg,${gStart},${gEnd},${accent})"><div class="pv-ring-in"></div></div><span style="font-size:9px;font-weight:700;">${c}</span></div>`).join('')}</div>`;
           }
           return `<div class="pv-shortcuts">${['Hoodies','Tees','Outerwear'].map((c) => `<span class="pv-pill" style="border-radius:${rad};padding:7px 11px;">${c}</span>`).join('')}</div>`;
         }
         if (s.id === 'flashSale') {
-          return `<div class="pv-flash" style="border-color:${accent};border-radius:${rad};"><div><div style="font-size:9px;font-weight:800;color:${accent};">FLASH SALE</div><div style="font-size:11px;font-weight:700;">${flashTitle}</div></div><div style="font-size:10px;font-weight:800;background:${primary};color:#fff;padding:4px 7px;border-radius:7px;">01:23:45</div></div>`;
+          return `<div class="pv-flash" style="background:linear-gradient(135deg,${gStart},${gEnd},${accent});border-radius:${rad};"><div><div style="font-size:9px;font-weight:800;opacity:0.92;">⚡ FLASH SALE</div><div style="font-size:11px;font-weight:800;">${flashTitle}</div></div><div style="font-size:10px;font-weight:800;background:rgba(255,255,255,0.24);color:#fff;padding:4px 7px;border-radius:7px;">01:23:45</div></div>`;
         }
         if (s.id === 'spinWheel') {
-          return `<div style="padding:8px 10px;border-radius:${rad};background:rgba(99,102,241,0.12);border:1px solid ${accent};font-size:10px;font-weight:700;">🎁 Spin &amp; Win up to 20% OFF</div>`;
+          return `<div style="padding:9px 11px;border-radius:${rad};background:linear-gradient(90deg,${gStart},${accent});color:#fff;font-size:10px;font-weight:800;">🎁 Spin &amp; Win up to 20% OFF →</div>`;
         }
         if (s.id === 'bestSellers' || s.id === 'newArrivals') {
-          return `<div class="pv-grid"><div class="pv-prod" style="${prodStyle}"><div class="pv-img"></div><div style="font-size:10px;font-weight:700;">Essential Hoodie</div><div style="font-size:10px;opacity:0.7;">$68.00</div></div><div class="pv-prod" style="${prodStyle}"><div class="pv-img"></div><div style="font-size:10px;font-weight:700;">Everyday Tee</div><div style="font-size:10px;opacity:0.7;">$32.00</div></div></div>`;
+          return `<div class="pv-grid"><div class="pv-prod" style="${prodStyle}"><div class="pv-img"></div><div style="font-size:10px;font-weight:700;">Essential Hoodie</div><div style="font-size:10px;font-weight:800;color:${primary};">$68.00</div></div><div class="pv-prod" style="${prodStyle}"><div class="pv-img"></div><div style="font-size:10px;font-weight:700;">Everyday Tee</div><div style="font-size:10px;font-weight:800;color:${primary};">$32.00</div></div></div>`;
         }
         return '';
       }).join('');
@@ -793,6 +806,8 @@
           },
           design: {
             preset: selectedPreset,
+            gradientStart: document.getElementById('cfgGradStart').value,
+            gradientEnd: document.getElementById('cfgGradEnd').value,
             cardStyle: document.getElementById('cfgCardStyle').value,
             radiusStyle: document.getElementById('cfgRadiusStyle').value,
             tabBarStyle: document.getElementById('cfgTabStyle').value,
@@ -809,7 +824,7 @@
         }),
       });
       await loadMerchant();
-      showToast('Ultra-Modern OTA Design Published!');
+      showToast('Bright Gradient OTA Update Published!');
     }
 
     async function patchOrder(id, status) {

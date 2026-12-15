@@ -35,8 +35,8 @@ export function createDefaultTenant(shop) {
       brand: {
         appName: titleName,
         tagline: 'Native Mobile Shopping',
-        primaryColor: '#0F172A',
-        accentColor: '#6366F1',
+        primaryColor: '#FF3D71',
+        accentColor: '#7C3AED',
         defaultCurrency: 'USD',
         currencySymbol: '$',
         supportEmail: `support@${storeSlug || 'store'}.com`,
@@ -45,7 +45,9 @@ export function createDefaultTenant(shop) {
         returnPolicyNote: '30-day hassle-free returns and exchanges.',
       },
       design: {
-        preset: 'obsidian',
+        preset: 'sunset',
+        gradientStart: '#FF3D71',
+        gradientEnd: '#FF8A00',
         cardStyle: 'elevated',
         radiusStyle: 'rounded',
         heroStyle: 'editorial',
@@ -202,7 +204,9 @@ export class TenantStore {
       brand: { ...currentRemote.brand, ...(patch.brand || {}) },
       design: {
         ...(currentRemote.design || {
-          preset: 'obsidian',
+          preset: 'sunset',
+          gradientStart: '#FF3D71',
+          gradientEnd: '#FF8A00',
           cardStyle: 'elevated',
           radiusStyle: 'rounded',
           heroStyle: 'editorial',
